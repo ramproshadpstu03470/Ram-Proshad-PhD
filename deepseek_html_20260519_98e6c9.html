@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Dr. Ram Proshad | Soil & Environmental Scientist</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fb;
+      color: #1e2a3e;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    /* header / hero */
+    .hero {
+      background: linear-gradient(135deg, #0b3b3f, #1b5e5f);
+      color: white;
+      border-radius: 2rem;
+      padding: 2rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-info h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.3rem;
+    }
+    .hero-info .title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+    .hero-info .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .hero-info .contact-details span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+    }
+    .profile-pic-placeholder {
+      background: #ffffff20;
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+      color: white;
+      border: 3px solid white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    /* cards & grids */
+    .section {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .section h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      border-left: 5px solid #1b5e5f;
+      padding-left: 1rem;
+      margin-bottom: 1.2rem;
+      color: #0b3b3f;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: #f9fafc;
+      padding: 1rem 1.2rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+    }
+    .skill-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #1b5e5f;
+    }
+    .skill-card ul {
+      list-style: none;
+    }
+    .skill-card li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-card i {
+      color: #1b5e5f;
+      width: 20px;
+    }
+    .publication-list {
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+    .pub-item {
+      font-size: 0.85rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .pub-item strong {
+      font-weight: 600;
+      color: #1e4660;
+    }
+    .education-item, .experience-item {
+      margin-bottom: 1.5rem;
+    }
+    .education-item h3, .experience-item h3 {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .date {
+      color: #5e6f8d;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin: 0.2rem 0 0.4rem;
+    }
+    .references-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .ref-card {
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 1rem;
+      flex: 1;
+      min-width: 200px;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #5c6f87;
+      font-size: 0.8rem;
+    }
+    a {
+      color: #1b5e5f;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 760px) {
+      .hero { flex-direction: column; text-align: center; }
+      .hero-info .contact-details { justify-content: center; }
+      .section { padding: 1.2rem; }
+    }
+    .badge {
+      background: #eef2ff;
+      color: #1b5e5f;
+      border-radius: 30px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-info">
+      <h1>Dr. Ram Proshad</h1>
+      <div class="title">Postdoctoral Fellow | Soil & Environmental Scientist</div>
+      <div class="title" style="font-size:0.95rem; opacity:0.85;">Shenzhen University (2025–2027) · School of Architecture and Urban Planning</div>
+      <div class="contact-details">
+        <span><i class="fas fa-phone-alt"></i> +86 14780416950</span>
+        <span><i class="fas fa-envelope"></i> Proshadrp2025@szu.edu.cn</span>
+        <span><i class="fas fa-map-marker-alt"></i> Shenzhen, China</span>
+        <span><i class="fas fa-calendar-alt"></i> Dec 30, 1993</span>
+        <span><i class="fas fa-passport"></i> Bangladesh</span>
+      </div>
+    </div>
+    <div class="profile-pic-placeholder">
+      <i class="fas fa-microscope fa-3x"></i>
+    </div>
+  </div>
+
+  <!-- Profile summary -->
+  <div class="section">
+    <h2>Profile</h2>
+    <p style="margin-bottom: 0.5rem;">Dedicated, research‑focused expert with a Ph.D. in Soil Science. Present research examines heavy metals in soils and rice using sophisticated machine learning algorithms to understand and predict contaminant behavior. This work improves comprehension of heavy metal dynamics in agricultural ecosystems and guides methods for reducing food safety hazards. Strong interdisciplinary background in soil science, environmental science, and agronomy.</p>
+    <p><strong>Research direction:</strong> Soil science, environment, geochemistry, heavy metals contamination, machine learning, risk assessment.</p>
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <h2>Education</h2>
+    <div class="education-item">
+      <h3>Ph.D. Soil Science</h3>
+      <div class="date">University of Chinese Academy of Sciences (UCAS), China | 2019 – 2025</div>
+      <p>State Key Laboratory of Mountain Hazards and Engineering Safety, Institute of Mountain Hazards and Environment, Chengdu.<br>
+      <em>Thesis:</em> Heavy metal pollution characteristics and health risk assessment of soil-crop system in Narayanganj, Bangladesh.<br>
+      <em>Coursework:</em> Material Production & Environment Science, Environmental Chemistry, Scientific writing, Chinese language, etc.</p>
+    </div>
+    <div class="education-item">
+      <h3>M.Sc. in Soil Science</h3>
+      <div class="date">Patuakhali Science and Technology University (PSTU), Bangladesh | 2015 – 2016</div>
+      <p>Department of Soil Science. <em>Thesis:</em> Study on heavy metals in soils and agricultural crops in industrial areas of Tangail district.</p>
+    </div>
+    <div class="education-item">
+      <h3>B.Sc. (Hons.) in Agriculture</h3>
+      <div class="date">Patuakhali Science and Technology University, Bangladesh | 2012 – 2015</div>
+      <p>Faculty of Agriculture. Major coursework: Soil Science, Agricultural Chemistry, Genetics, Agronomy, Environmental Science, etc.</p>
+    </div>
+  </div>
+
+  <!-- Skills grid -->
+  <div class="grid-2col">
+    <div class="skill-card">
+      <h3><i class="fas fa-flask"></i> Research Skills</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Research Planning & Field Work</li>
+        <li><i class="fas fa-check-circle"></i> Experimental Designs & Data Collection</li>
+        <li><i class="fas fa-check-circle"></i> Data Analysis & Statistical Modeling</li>
+        <li><i class="fas fa-check-circle"></i> Thesis & Article Writing</li>
+        <li><i class="fas fa-check-circle"></i> Machine Learning (Python)</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-language"></i> Languages</h3>
+      <ul>
+        <li><i class="fas fa-comment"></i> English (Fluent)</li>
+        <li><i class="fas fa-comment"></i> Bengali (Native)</li>
+        <li><i class="fas fa-comment"></i> Chinese (Conversational)</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-laptop-code"></i> IT & Software</h3>
+      <ul>
+        <li><i class="fab fa-python"></i> Python (ML, data analysis)</li>
+        <li><i class="fas fa-chart-line"></i> SPSS, Origin, ArcGIS</li>
+        <li><i class="fas fa-draw-polygon"></i> Inkscape, ImageJ, Endnote</li>
+        <li><i class="fab fa-microsoft"></i> MS Office, Grammarly, ChatGPT</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-chalkboard-teacher"></i> Communication</h3>
+      <ul>
+        <li><i class="fas fa-users"></i> Conflict & content management</li>
+        <li><i class="fas fa-microphone-alt"></i> Public speaking & presentations</li>
+        <li><i class="fas fa-envelope-open-text"></i> Office correspondence</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Work Experience -->
+  <div class="section">
+    <h2>Work Experience</h2>
+    <div class="experience-item">
+      <h3>Postdoctoral Fellow</h3>
+      <div class="date">Shenzhen University, China | Oct 2025 – present</div>
+      <p>School of Architecture and Urban Planning. Research on soil contamination, machine learning, and environmental risk assessment.</p>
+    </div>
+    <div class="experience-item">
+      <h3>Doctoral Research Scholar</h3>
+      <div class="date">UCAS / IMHE, Chengdu, China | 2019 – 2025</div>
+      <p>Conducted PhD research, contributed to multiple national projects (NSFC, soil remediation, tobacco industry). Participated in field trials and laboratory analyses.</p>
+    </div>
+    <div class="experience-item">
+      <h3>Masters Research Scholar</h3>
+      <div class="date">Patuakhali Science and Technology University, Bangladesh | 2016 – 2017</div>
+      <p>Heavy metal contamination assessment in soils and crops.</p>
+    </div>
+  </div>
+
+  <!-- Publications (full list, scrollable) -->
+  <div class="section">
+    <h2>Publications <span style="font-size:0.8rem;">(67+ articles, h‑index available)</span></h2>
+    <div class="publication-list">
+      <p><strong>Selected peer-reviewed articles (first/corresponding author in bold):</strong></p>
+      <div class="pub-item"><strong>1.</strong> Proshad, R., et al. (2025). Machine learning models with innovative outlier detection for predicting heavy metal contamination in soils. <em>J. Hazard. Mater.</em> 481,136536.</div>
+      <div class="pub-item"><strong>2.</strong> Proshad, R., et al. (2025). Modeling heavy metal contamination in fire-affected soils using ML in Rohingya camp, Bangladesh. <em>J. Environ. Chem. Eng.</em> 13,117975.</div>
+      <div class="pub-item"><strong>3.</strong> Proshad, R., et al. (2025). An overview of metal(oid) pollution and probabilistic health risk of surface river water. <em>Water</em> 17,630.</div>
+      <div class="pub-item"><strong>4.</strong> Proshad, R., et al. (2025). Evaluation of ML models for accurate prediction of heavy metals in coal mining region soils. <em>Environ. Geochem. Health</em> 47:181.</div>
+      <div class="pub-item"><strong>5.</strong> Proshad, R., et al. (2024). Pollution area identification, receptor model-oriented sources and probabilistic health hazards. <em>J. Environ. Manage.</em> 369,122322.</div>
+      <div class="pub-item"><strong>6.</strong> Proshad, R., et al. (2024). Utilizing machine learning to evaluate heavy metal pollution in world’s largest mangrove forest. <em>Sci. Total Environ.</em> 175746.</div>
+      <div class="pub-item"><strong>7.</strong> Proshad, R., et al. (2024). Field application of hydroxyapatite and humic acid for remediation of metal‑contaminated alkaline soil. <em>Environ. Sci. Pollut. Res.</em> 31,13155–13174.</div>
+      <div class="pub-item"><strong>8.</strong> Proshad, R., Idris, A.M. (2023). Evaluation of heavy metals contamination in cereals, vegetables and fruits with probabilistic health hazard. <em>Environ. Sci. Pollut. Res.</em> 30,79525–79550.</div>
+      <div class="pub-item"><strong>9.</strong> Proshad, R., et al. (2023). A global meta-analysis of radiological contamination in soils. <em>J. Environ. Chem. Eng.</em> 11,111603.</div>
+      <div class="pub-item"><strong>10.</strong> Proshad, R., et al. (2022). Receptor model-based source apportionment and ecological risk of metals in sediments. <em>J. Hazard. Mater.</em> 423,127030.</div>
+      <div class="pub-item"><strong>11.</strong> Proshad, R., et al. (2022). Receptor model-oriented sources and risks evaluation of metals in sediments. <em>Sci. Total Environ.</em> 838,156029.</div>
+      <div class="pub-item"><strong>12.</strong> Proshad, R., et al. (2021). Potential toxic metals contamination in agricultural soils and foodstuffs. <em>Sci. Total Environ.</em> 789,147962.</div>
+      <div class="pub-item"><strong>13.</strong> Proshad, R., et al. (2021). Comprehensive evaluation of chemical properties and toxic metals in surface water of Louhajang River. <em>Environ. Sci. Pollut. Res.</em> 28,49191–49205.</div>
+      <div class="pub-item"><strong>14.</strong> Proshad, R., et al. (2020). Presence of cadmium and lead in tobacco and soil with ecological and human health risk. <em>Environ. Sci. Pollut. Res.</em> 27,18355–18370.</div>
+      <div class="pub-item"><strong>15.</strong> Proshad, R., et al. (2019). Potential health risk of heavy metals via consumption of rice and vegetables in industrial areas of Bangladesh. <em>Hum. Ecol. Risk Assess.</em> 26,921-943.</div>
+      <div class="pub-item"><strong>16.</strong> Proshad, R., et al. (2023). Critical source apportionment and source‑oriented risk‑based evaluation of toxic metals in soils and rice. <em>Arab. J. Geosci.</em> 16:182.</div>
+      <div class="pub-item"><strong>17.</strong> Proshad, R., et al. (2020). Appraisal of heavy metal toxicity in surface water with human health risk. <em>Toxin Reviews</em> 40(4),803-819.</div>
+      <div class="pub-item"><strong>18.</strong> Proshad, R., et al. (2019). Distribution, source identification, ecological and health risks of heavy metals in surface sediments of Rupsa River. <em>Toxin Reviews</em> 40(1),77-101.</div>
+      <div class="pub-item"><strong>19.</strong> Ma, X., Proshad, R., et al. (2025). Goethite-humic acid composites for multi-metal soil remediation. <em>J. Environ. Chem. Eng.</em> 13,117441.</div>
+      <div class="pub-item"><strong>20.</strong> Li, J., Proshad, R., et al. (2025). Machine learning-driven multi-technique source tracing of heavy metals in urban river sediments. <em>Ecological Indicators</em> 171,113189.</div>
+      <div class="pub-item"><strong>and 47+ more including</strong> Environmental Pollution (under review), book chapters, etc. Full list available upon request.</div>
+    </div>
+    <div style="margin-top: 0.8rem;"><span class="badge">Book chapter</span> Sarker, M.N.I., Proshad, R. et al. Assessment of Structural Weakness of Government Response to Natural Hazards. <em>Climate Change Management</em> (2021).</div>
+    <div style="margin-top: 0.5rem;"><span class="badge">Under review</span> Leveraging machine learning to predict uptake of heavy metal in rice cultivated on industrial region soils (2025, <em>Environmental Pollution</em>).</div>
+  </div>
+
+  <!-- Awards & Training -->
+  <div class="grid-2col">
+    <div class="skill-card">
+      <h3><i class="fas fa-trophy"></i> Awards & Honors</h3>
+      <ul>
+        <li><i class="fas fa-award"></i> Excellent International Graduate Award (UCAS, 2025)</li>
+        <li><i class="fas fa-award"></i> Excellent International Student Award (UCAS, 2023 & 2024)</li>
+        <li><i class="fas fa-award"></i> CAS-TWAS President Fellowship (2019–2025)</li>
+        <li><i class="fas fa-award"></i> Dean's Merit Award (PSTU, 2014, 2015)</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3><i class="fas fa-chalkboard"></i> Training & Conferences</h3>
+      <ul>
+        <li><i class="fas fa-leaf"></i> Intl. training: Soil microorganisms (UCAS, 2023)</li>
+        <li><i class="fas fa-water"></i> Enumerator training (IRRI, Bangladesh, 2018)</li>
+        <li><i class="fas fa-globe"></i> 7th Intl. Conf. on Debris Flows (Chengdu, 2024)</li>
+        <li><i class="fas fa-mountain"></i> CAS-Iran workshop on Water Science (2023)</li>
+        <li><i class="fas fa-microphone-alt"></i> Cascading Hazards symposium (2023)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- References -->
+  <div class="section">
+    <h2>References</h2>
+    <div class="references-flex">
+      <div class="ref-card">
+        <i class="fas fa-user-graduate"></i> <strong>Assoc. Prof. Tiezhu Shi</strong><br>
+        School of Architecture and Urban Planning, Shenzhen University, China<br>
+        <i class="fas fa-phone"></i> +86 15019279495<br>
+        <i class="fas fa-envelope"></i> tiezhushi@szu.edu.cn
+      </div>
+      <div class="ref-card">
+        <i class="fas fa-user-graduate"></i> <strong>Prof. Zhuanjun Zhao</strong><br>
+        Institute of Mountain Hazards and Environment, CAS, China<br>
+        <i class="fas fa-phone"></i> +86 13893192104<br>
+        <i class="fas fa-envelope"></i> zhaozj@imde.ac.cn
+      </div>
+      <div class="ref-card">
+        <i class="fas fa-user-graduate"></i> <strong>Prof. Dan Zhang</strong><br>
+        Institute of Mountain Hazards and Environment, CAS, China<br>
+        <i class="fas fa-phone"></i> +86 13708008342<br>
+        <i class="fas fa-envelope"></i> daniezhang@imde.ac.cn
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Dr. Ram Proshad | Last updated May 2026 | <i class="fas fa-globe"></i> Professional website
+  </footer>
+</div>
+</body>
+</html>
